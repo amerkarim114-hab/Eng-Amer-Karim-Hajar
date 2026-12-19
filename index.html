@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng Amer Karim — Hajar | حجر: حجر على الميّة</title>
+<meta name="description" content="حجر: ارمي حجر على ميّة بالليل — اسحب لتحدد القوة والزاوية، وعدّ النطّات. من Eng Amer Karim.">
+<style>
+  :root{--ink:#eaf3fb;--dim:#94a8bc;--line:rgba(160,200,235,.18);--accent:#9ed9ff;--gold:#ffe0a6;--bg:#04080e}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(4,8,14,.95),rgba(4,8,14,.62));border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:15px}
+  .brand span{font-size:11.5px;color:var(--dim)}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--dim);padding:7px 12px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s}
+  nav button:hover{color:var(--ink);border-color:rgba(158,217,255,.5)}
+  nav button.on{color:#05131c;background:var(--accent);border-color:var(--accent);font-weight:700}
+  main{max-width:1080px;margin:0 auto;padding:0 14px 60px}
+  section{padding:26px 0 8px;scroll-margin-top:78px}
+  h1{font-size:clamp(23px,5.4vw,42px);margin:16px 0 6px;line-height:1.2}
+  h1 small{display:block;font-size:clamp(13px,3vw,17px);color:var(--dim);font-weight:400;margin-top:8px;line-height:1.7}
+  h2{font-size:clamp(17px,3.4vw,22px);margin:0 0 6px}
+  p{line-height:1.85;color:#cddceb;margin:8px 0}
+  .muted{color:var(--dim);font-size:13.5px}
+  .lake{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#02060c;touch-action:none;box-shadow:0 22px 60px -30px #000}
+  #lake canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  #water{z-index:1}
+  #throw{z-index:2;touch-action:none;cursor:crosshair}
+  .hud{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(4,12,20,.76);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#e3eff8}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button.act{font:inherit;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer;background:rgba(158,217,255,.12);color:var(--ink);border:1px solid rgba(158,217,255,.42);transition:.16s}
+  button.act:hover{background:rgba(158,217,255,.22)}
+  button.act.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+  button.act.gold{background:rgba(255,224,166,.16);border-color:rgba(255,224,166,.5);color:#fff5df}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:16px}
+  .card{background:rgba(10,20,30,.6);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .card p{font-size:13.5px;margin:4px 0}
+  .log{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;max-height:190px;overflow:auto}
+  .log div{border-right:2px solid rgba(158,217,255,.5);padding:4px 10px 4px 0;color:#d9e9f4}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 14px 40px;text-align:center;color:var(--dim);font-size:12.5px}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(6,16,26,.96);border:1px solid rgba(158,217,255,.45);color:#eef8ff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:520px){.bar{padding:10px 12px}nav button{padding:6px 10px;font-size:12px}.hud{left:8px;bottom:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>Eng Amer Karim</b><span>حجر · حجر على الميّة</span></div>
+    <nav id="nav">
+      <button data-go="s-lake" class="on">الميّة</button>
+      <button data-go="s-throw">ارمي</button>
+      <button data-go="s-best">أفضل النتايج</button>
+      <button data-go="s-about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-lake">
+    <h1>حجر
+      <small>ميّة ساكتة بالليل. اسحب بإيدك لتحدد القوة والزاوية، وسيب.</small>
+    </h1>
+    <div class="lake" id="lake">
+      <canvas id="water"></canvas>
+      <canvas id="throw"></canvas>
+      <div class="hud">
+        <span id="hudSkips">نطّات: 0</span>
+        <span id="hudDist">مسافة: 0 م</span>
+        <span id="hudBest">أفضل: 0</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="act gold" id="btnThrow">ارمي</button>
+      <button class="act" id="btnReset">رجّع الحجر</button>
+      <button class="act ghost" id="btnSound">الصوت</button>
+    </div>
+    <p class="muted">اسحب من مكان الحجر في أي اتجاه: قد إيه تسحب = قوة الرمية، واتجاه السحب = الزاوية. الحجر ينطط على الميّة كل ما الرمية تبقى أحسن.</p>
+  </section>
+
+  <section id="s-throw">
+    <h2>ارمي</h2>
+    <p>كل رمية بتتسجل بعدد نطّاتها والمسافة. أحسن نتيجة بتفضل محفوظة في المتصفح.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>آخر الرميات</h3>
+        <div class="log" id="throwLog"><div class="muted">لسه ما رميت.</div></div>
+      </div>
+      <div class="card">
+        <h3>نصايح سريعة</h3>
+        <p class="muted">سحب طويل ولفوق شوية = رمية بعيدة بنطّات كتير.</p>
+        <p class="muted">سحب قصير = الحجر يغرق بسرعة.</p>
+        <div class="tools"><button class="act ghost" id="btnClearLog">امسح الدفتر</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-best">
+    <h2>أفضل النتايج</h2>
+    <p>أحسن رمية وصلتلها، وعدد الرميات اللي رميتها.</p>
+    <div class="grid">
+      <div class="card"><h3>أحسن رمية</h3><p id="bestLine" class="muted">لسه مفيش.</p></div>
+      <div class="card"><h3>عدد الرميات</h3><p id="countLine" class="muted">0</p></div>
+    </div>
+    <div class="tools"><button class="act ghost" id="btnResetBest">صفّر الأحسن</button></div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p>حجر مشهد ميّة مرسوم بالكود على canvas. الميّة والقمر والنطّات كلهم محسوبين في المتصفح، وصوت النطّة متولّد بالكود، ومفيش صور ولا فيديو ولا أي شخص تاني في الموقع.</p>
+    <p>الموقع من تصميم وبرمجة <b>Eng Amer Karim</b>، وبيشتغل على الموبايل والكمبيوتر من غير تسجيل ولا بيانات بتتبعت لحد.</p>
+    <div class="grid">
+      <div class="card"><h3>حركة</h3><p class="muted">موج هادي، دوائر على الميّة، وحجر بينطط.</p></div>
+      <div class="card"><h3>تفاعل</h3><p class="muted">تسحب لتحدد القوة والزاوية.</p></div>
+      <div class="card"><h3>صوت</h3><p class="muted">صوت النطّة على الميّة، متولّد في المتصفح.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>Eng Amer Karim</b> · حجر · حجر على الميّة
+  <div class="muted" style="margin-top:6px">مفيش صور ولا فيديو. كل حاجة مرسومة بالكود.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var lake=document.getElementById('lake');
+var cW=document.getElementById('water'),cT=document.getElementById('throw');
+var Wc=cW.getContext('2d'),Tc=cT.getContext('2d');
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+var t=0,dragging=false,from=null,to=null,soundOn=false;
+var stone=null,ripples=[],skips=0,dist=0,best=0,throws=0;
+var HORIZON=0.42;
+
+try{best=parseFloat(localStorage.getItem('hajarBest')||'0')||0;}catch(e){best=0;}
+try{throws=parseInt(localStorage.getItem('hajarThrows')||'0',10)||0;}catch(e){throws=0;}
+
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1700);}
+
+function resize(){
+  var r=lake.getBoundingClientRect();
+  var h=Math.max(300,Math.min(Math.round(window.innerHeight*0.56),540));
+  lake.style.height=h+'px';
+  W=Math.round(r.width)||lake.clientWidth; H=h;
+  [cW,cT].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+'px';c.style.height=H+'px';});
+  Wc.setTransform(DPR,0,0,DPR,0,0);Tc.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',function(){clearTimeout(resize._t);resize._t=setTimeout(resize,160);});
+
+function drawWater(){
+  var g=Wc.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#050a14');g.addColorStop(HORIZON-0.01,'#081625');g.addColorStop(HORIZON,'#0b2135');g.addColorStop(1,'#04121c');
+  Wc.fillStyle=g;Wc.fillRect(0,0,W,H);
+  // stars
+  for(var i=0;i<60;i++){
+    var sx=(i*131)%W, sy=(i*47)%Math.round(H*HORIZON*0.9);
+    Wc.fillStyle='rgba(226,240,255,'+(0.12+((i*11)%70)/180)+')';
+    Wc.fillRect(sx,sy,1.5,1.5);
+  }
+  // moon
+  var mx=W*0.78,my=H*HORIZON*0.42;
+  var mg=Wc.createRadialGradient(mx,my,4,mx,my,W*0.3);
+  mg.addColorStop(0,'rgba(230,242,255,0.30)');mg.addColorStop(1,'rgba(0,0,0,0)');
+  Wc.fillStyle=mg;Wc.fillRect(0,0,W,H);
+  Wc.beginPath();Wc.fillStyle='rgba(244,248,255,0.95)';Wc.arc(mx,my,Math.max(9,W*0.016),0,6.284);Wc.fill();
+  // moon path on water
+  for(var p=0;p<14;p++){
+    var py=H*(HORIZON+0.02+p*0.04);
+    Wc.fillStyle='rgba(220,238,255,'+(0.10-p*0.006)+')';
+    Wc.fillRect(mx-W*0.03+Math.sin(t*1.2+p)*4,py,W*0.06,1.6);
+  }
+  // wave lines
+  Wc.strokeStyle='rgba(150,215,240,0.14)';Wc.lineWidth=1.1;
+  for(var w=0;w<14;w++){
+    var y=H*(HORIZON+0.03+w*0.04);
+    Wc.beginPath();
+    for(var x=0;x<=W;x+=16){
+      var yy=y+Math.sin((x/W)*7+t*1.1+w*0.6)*2;
+      if(x===0)Wc.moveTo(x,yy);else Wc.lineTo(x,yy);
+    }
+    Wc.stroke();
+  }
+  // ripples
+  for(var r=ripples.length-1;r>=0;r--){
+    var rp=ripples[r];
+    rp.r+=rp.sp;
+    rp.a-=0.012;
+    Wc.beginPath();Wc.strokeStyle='rgba(200,235,255,'+Math.max(0,rp.a)+')';Wc.lineWidth=1.4;
+    Wc.ellipse(rp.x,rp.y,rp.r,rp.r*0.42,0,0,6.284);Wc.stroke();
+    if(rp.a<=0)ripples.splice(r,1);
+  }
+  document.getElementById('hudSkips').textContent='نطّات: '+skips;
+  document.getElementById('hudDist').textContent='مسافة: '+Math.round(dist)+' م';
+  document.getElementById('hudBest').textContent='أفضل: '+best;
+}
+
+function drawStone(){
+  Tc.clearRect(0,0,W,H);
+  if(from&&to){
+    Tc.strokeStyle='rgba(158,217,255,0.65)';Tc.lineWidth=2;
+    Tc.setLineDash([7,6]);
+    Tc.beginPath();Tc.moveTo(from.x,from.y);Tc.lineTo(to.x,to.y);Tc.stroke();
+    Tc.setLineDash([]);
+    Tc.beginPath();Tc.fillStyle='rgba(158,217,255,0.9)';
+    Tc.arc(to.x,to.y,5,0,6.284);Tc.fill();
+    var power=Math.min(1,Math.hypot(to.x-from.x,to.y-from.y)/(H*0.5));
+    Tc.fillStyle='rgba(226,240,255,0.85)';
+    Tc.font='600 '+Math.max(11,Math.min(15,Math.round(W/52)))+'px "Segoe UI",Tahoma,sans-serif';
+    Tc.textAlign='center';
+    Tc.fillText('قوة '+Math.round(power*100)+'%',to.x,to.y-14);
+  }
+  if(stone){
+    Tc.beginPath();
+    Tc.fillStyle='rgba(200,205,210,0.95)';
+    Tc.ellipse(stone.x,stone.y,7,4.4,stone.ang,0,6.284);
+    Tc.fill();
+  }else if(!dragging){
+    // resting stone at the shore
+    Tc.beginPath();
+    Tc.fillStyle='rgba(190,196,204,0.9)';
+    Tc.ellipse(W*0.12,H*0.9,9,5.4,-0.2,0,6.284);
+    Tc.fill();
+  }
+}
+
+var AC=null,master=null;
+function ensureAudio(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0.8;master.connect(AC.destination);
+  return true;
+}
+function plop(strong){
+  if(!soundOn||!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  var now=AC.currentTime;
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine';
+  o.frequency.setValueAtTime(420+Math.random()*260,now);
+  o.frequency.exponentialRampToValueAtTime(120,now+0.16);
+  g.gain.setValueAtTime(0.18*(strong?1:0.6),now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.22);
+  o.connect(g);g.connect(master);o.start(now);o.stop(now+0.24);
+  var len=Math.floor(AC.sampleRate*0.1);
+  var b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);
+  var n=AC.createBufferSource();n.buffer=b;
+  var hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=1400;
+  var g2=AC.createGain();g2.gain.value=0.07;
+  n.connect(hp);hp.connect(g2);g2.connect(master);n.start(now);
+}
+
+function launch(power,angle){
+  var p=Math.max(0.08,Math.min(1,power));
+  skips=0;dist=0;
+  stone={
+    x:W*0.12,y:H*0.88,
+    vx:(W*0.22)*(0.5+p*1.5),
+    vy:-(H*0.5)*p*0.85 - 40,
+    ang:angle||0,
+    bounces:Math.round(1+p*11)
+  };
+  plop(true);
+  throws++;
+  try{localStorage.setItem('hajarThrows',String(throws));}catch(e){}
+}
+function finish(){
+  var log=document.getElementById('throwLog');
+  if(log.querySelector('.muted'))log.innerHTML='';
+  var d=document.createElement('div');
+  var n=new Date();
+  d.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+' — '+skips+' نطّة · '+Math.round(dist)+' م';
+  log.insertBefore(d,log.firstChild);
+  if(skips>best){
+    best=skips;
+    try{localStorage.setItem('hajarBest',String(best));}catch(e){}
+    toast('أحسن نتيجة: '+best+' نطّات');
+  }else{
+    toast('خلصت بـ '+skips+' نطّات');
+  }
+  document.getElementById('bestLine').textContent=best?('أحسن رمية: '+best+' نطّات'):'لسه مفيش.';
+  document.getElementById('countLine').textContent='رميت '+throws+' مرة.';
+  stone=null;
+}
+
+function pxy(e){
+  var r=cT.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+}
+cT.addEventListener('pointerdown',function(e){dragging=true;from={x:W*0.12,y:H*0.88};to=pxy(e);try{cT.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+cT.addEventListener('pointermove',function(e){if(!dragging)return;to=pxy(e);e.preventDefault();});
+function up(){
+  if(!dragging)return;
+  dragging=false;
+  if(from&&to){
+    var dx=to.x-from.x, dy=to.y-from.y;
+    var power=Math.min(1,Math.hypot(dx,dy)/(H*0.5));
+    if(power>0.06){launch(power,Math.atan2(dy,dx));}
+    else toast('اسحب أكتر شوية');
+  }
+  from=to=null;
+}
+cT.addEventListener('pointerup',up);cT.addEventListener('pointercancel',up);cT.addEventListener('pointerleave',up);
+
+document.getElementById('btnThrow').addEventListener('click',function(){
+  launch(0.65+Math.random()*0.3,0);
+  toast('الرمية اتطلقت');
+});
+document.getElementById('btnReset').addEventListener('click',function(){stone=null;skips=0;dist=0;toast('الحجر رجع');});
+document.getElementById('btnSound').addEventListener('click',function(){
+  soundOn=!soundOn;
+  if(soundOn)ensureAudio();
+  this.textContent=soundOn?'الصوت: شغّال':'الصوت';
+  toast(soundOn?'الصوت شغّال':'الصوت مقفول');
+});
+document.getElementById('btnClearLog').addEventListener('click',function(){
+  document.getElementById('throwLog').innerHTML='<div class="muted">لسه ما رميت.</div>';toast('الدفتر اتمسح');
+});
+document.getElementById('btnResetBest').addEventListener('click',function(){
+  best=0;throws=0;
+  try{localStorage.removeItem('hajarBest');localStorage.removeItem('hajarThrows');}catch(e){}
+  document.getElementById('bestLine').textContent='لسه مفيش.';
+  document.getElementById('countLine').textContent='0';
+  toast('اتصفّر');
+});
+
+var navBtns=[].slice.call(document.querySelectorAll('#nav button'));
+navBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-go'));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    navBtns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  });
+});
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  t+=dt;
+  if(stone){
+    stone.vy+=H*1.05*dt;
+    stone.x+=stone.vx*dt;
+    stone.y+=stone.vy*dt;
+    stone.ang+=dt*6;
+    dist+=stone.vx*dt*0.02;
+    var surface=H*(HORIZON+0.10+Math.random()*0.0);
+    var surf=H*0.62;
+    if(stone.y>surf&&stone.vy>0){
+      if(stone.bounces>0){
+        stone.bounces--;
+        stone.y=surf;
+        stone.vy=-Math.abs(stone.vy)*0.52;
+        stone.vx*=0.92;
+        skips++;
+        ripples.push({x:stone.x,y:surf,r:4,sp:1.6+Math.random(),a:0.6});
+        plop(false);
+      }else{
+        ripples.push({x:stone.x,y:surf,r:4,sp:2.2,a:0.5});
+        plop(true);
+        finish();
+      }
+    }
+    if(stone&&(stone.x>W+40||stone.y>H+40)){finish();}
+  }
+  for(var i=0;i<ripples.length;i++){}
+  drawWater();
+  drawStone();
+  requestAnimationFrame(loop);
+}
+document.getElementById('bestLine').textContent=best?('أحسن رمية: '+best+' نطّات'):'لسه مفيش.';
+document.getElementById('countLine').textContent=throws?('رميت '+throws+' مرة.'):'0';
+resize();
+setTimeout(function(){if(!W||!H)resize();requestAnimationFrame(loop);},30);
+window.__hajar={state:function(){return {skips:skips,dist:+dist.toFixed(1),best:best,throws:throws,flying:!!stone};},throwNow:function(p){launch(p||0.8,0);}};
+})();
+</script>
+</body>
+</html>
